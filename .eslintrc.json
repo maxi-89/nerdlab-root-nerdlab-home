@@ -1,0 +1,20 @@
+{
+    "extends": ["react-app", "plugin:jsx-a11y/recommended"],
+    "plugins": ["prettier", "jsx-a11y"],
+    "rules": {
+      "prettier/prettier": "error",
+      "no-unused-vars": "warn",
+      "eqeqeq": "warn",
+      "jsx-a11y/anchor-is-valid": ["error", {
+        "components": ["Link"],
+        "specialLink": ["to"]
+      }],
+      "jsx-a11y/alt-text": ["error", {
+        "elements": ["img"],
+        "img": ["Image"]
+      }],
+      "jsx-a11y/img-redundant-alt": "error",
+      "react-hooks/exhaustive-deps": "warn"
+    }
+  }
+  
