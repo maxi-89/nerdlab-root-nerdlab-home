@@ -4,6 +4,7 @@ import react from '../assets/img/icons8-reaccionar.svg';
 import vue from '../assets/img/vue-js.svg';
 import node from '../assets/img/nodejs.svg';
 import aws from '../assets/img/aws.svg';
+import heroku from '../assets/img/heroku.svg';
 
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
@@ -70,6 +71,10 @@ export const Skills = () => {
                 <div className="item">
                   <img src={aws} alt="aws logo" />
                   <h5>AWS</h5>
+                </div>
+                <div className="item">
+                  <img src={heroku} alt="heroku logo" />
+                  <h5>Heroku</h5>
                 </div>
               </Carousel>
             </div>
