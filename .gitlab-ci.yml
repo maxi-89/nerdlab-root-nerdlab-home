@@ -1,3 +1,7 @@
+variables:
+  NODE_MODULES_DIR: ./node_modules
+
+
 image: node:latest
 
 stages:
@@ -14,6 +18,10 @@ build:
     - npm install
     - npm run build
     - ls
+  artifacts:
+    expire_in: "1 hrs"
+
+  
 
 deploy-stagging:
   stage: deploy
