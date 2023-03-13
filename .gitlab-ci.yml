@@ -12,13 +12,14 @@ build:
   stage: build
   script:
     - npm install
-    - npm run build
+    - npm run build -- --output-path=./build
 
 deploy-stagging:
   stage: deploy
   script:
     - apt-get update -y && apt-get install -y python3-pip
     - pip3 install awscli
+    - ls
     - aws s3 cp build/ s3://$S3_BUCKET_STAGING/ --recursive --acl public-read
     - echo "Application successfully deployed in stagging."
   only:
