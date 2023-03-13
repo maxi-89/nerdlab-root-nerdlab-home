@@ -20,11 +20,13 @@ build:
     - ls
   artifacts:
     expire_in: "1 hrs"
-
-  
+    paths:
+      - build/
 
 deploy-stagging:
   stage: deploy
+  dependencies:
+    - build
   script:
     - apt-get update -y && apt-get install -y python3-pip
     - pip3 install awscli
