@@ -21,7 +21,7 @@ deploy-stagging:
     - pip install awscli
     - aws s3 cp build/ s3://$S3_BUCKET_STAGING/ --recursive --acl public-read
     - echo "Application successfully deployed in stagging."
-   only:
+  only:
     - master
 
 deploy-production:      # This job runs in the deploy stage.
