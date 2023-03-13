@@ -35,12 +35,11 @@ deploy-stagging:
     - echo "Application successfully deployed in stagging."
   only:
     - master
-  needs:
-    - job: build
-      artifacts: true
 
 deploy-production:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+  dependencies:
+    - build
   script:
     - apt-get update -y && apt-get install -y python3-pip
     - pip3 install awscli
@@ -48,7 +47,3 @@ deploy-production:      # This job runs in the deploy stage.
     - echo "Application successfully deployed in production."
   only:
     - tags
-  needs:
-    - job: build
-      artifacts: true
-
