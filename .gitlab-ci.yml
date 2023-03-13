@@ -17,8 +17,8 @@ build:
 deploy-stagging:
   stage: deploy
   script:
-    - apt-get update -y && apt-get install -y python-pip
-    - pip install awscli
+    - apt-get update -y && apt-get install -y python3-pip
+    - pip3 install awscli
     - aws s3 cp build/ s3://$S3_BUCKET_STAGING/ --recursive --acl public-read
     - echo "Application successfully deployed in stagging."
   only:
@@ -27,8 +27,8 @@ deploy-stagging:
 deploy-production:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
   script:
-    - apt-get update -y && apt-get install -y python-pip
-    - pip install awscli
+    - apt-get update -y && apt-get install -y python3-pip
+    - pip3 install awscli
     - aws s3 cp build/ s3://$S3_BUCKET_PRODUCTION/ --recursive --acl public-read
     - echo "Application successfully deployed in production."
   only:
