@@ -48,8 +48,7 @@ export const Skills = () => {
                 responsive={responsive}
                 infinite={true}
                 autoPlay={true}
-                autoPlaySpeed={1000}
-                transitionDuration={500}
+                autoPlaySpeed={2000}
                 removeArrowOnDeviceType={['tablet', 'mobile']}
                 className="owl-carousel owl-theme skill-slider"
               >

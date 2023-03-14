@@ -68,8 +68,8 @@ export const Banner = () => {
                   }
                 >
                   <span className="tagline">Welcome to Nerdlab!</span>
+                  <h1>{`Hi! We´re Nerdlab`} </h1>
                   <h1>
-                    {`Hi! We´re Nerdlab`}{' '}
                     <span
                       className="txt-rotate"
                       dataPeriod="1000"
