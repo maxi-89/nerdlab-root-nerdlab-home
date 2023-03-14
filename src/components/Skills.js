@@ -5,6 +5,7 @@ import vue from '../assets/img/vue-js.svg';
 import node from '../assets/img/nodejs.svg';
 import aws from '../assets/img/aws.svg';
 import heroku from '../assets/img/heroku.svg';
+import spring from '../assets/img/primavera.svg';
 
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
@@ -67,6 +68,10 @@ export const Skills = () => {
                 <div className="item">
                   <img src={node} alt="node logo" />
                   <h5>Node.js</h5>
+                </div>
+                <div className="item">
+                  <img src={spring} alt="spring logo" />
+                  <h5>SpringFramework</h5>
                 </div>
                 <div className="item">
                   <img src={aws} alt="aws logo" />
