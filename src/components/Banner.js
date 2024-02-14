@@ -10,8 +10,7 @@ export const Banner = () => {
   const [loopNum, setLoopNum] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState('');
-  const [delta, setDelta] = useState(150);
-  const [setIndex] = useState(1);
+  const [delta] = useState(150);
   const period = 1500;
 
   const toRotate = useMemo(
