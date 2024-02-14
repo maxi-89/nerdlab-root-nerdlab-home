@@ -1,49 +1,53 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
-import headerImg from '../assets/img/header-img.svg';
 import { ArrowRightCircle } from 'react-bootstrap-icons';
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
+import Lottie from 'lottie-react'; // Importa la biblioteca para renderizar Lottie
+import lottie1 from '../assets/img/lottie1.json'; // Importa el archivo JSON de la animación Lottie
 
 export const Banner = () => {
   const [loopNum, setLoopNum] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState('');
-  const [delta, setDelta] = useState(300 - Math.random() * 100);
+  const [delta, setDelta] = useState(150);
   const [setIndex] = useState(1);
-  const period = 2000;
+  const period = 1500;
 
   const toRotate = useMemo(
-    () => ['Web Developers', 'Mobile Developers', 'Problem Solvers'],
+    () => [
+      'Web applications',
+      'Mobile apps',
+      'Software solutions',
+      'Innovative products',
+      'Cutting-edge technologies',
+    ],
     []
   );
 
   const tick = useCallback(() => {
     let i = loopNum % toRotate.length;
     let fullText = toRotate[i];
-    let updatedText = isDeleting
-      ? fullText.substring(0, text.length - 1)
-      : fullText.substring(0, text.length + 1);
+    let updatedText = text;
+
+    if (isDeleting) {
+      updatedText = text.substring(0, text.length - 1);
+    } else {
+      if (text === fullText) {
+        setIsDeleting(true);
+        return;
+      } else {
+        updatedText = fullText.substring(0, text.length + 1);
+      }
+    }
 
     setText(updatedText);
 
-    if (isDeleting) {
-      setDelta((prevDelta) => prevDelta / 2);
-    }
-
-    if (!isDeleting && updatedText === fullText) {
-      setIsDeleting(true);
-      setLoopNum(loopNum + 1);
-      setDelta(period);
-    } else if (isDeleting && updatedText === '') {
+    if (isDeleting && updatedText === '') {
       setIsDeleting(false);
-      setIndex(1);
       setLoopNum(loopNum + 1);
-      setDelta(500);
-    } else {
-      setIndex((prevIndex) => prevIndex + 1);
     }
-  }, [isDeleting, loopNum, setIndex, setLoopNum, setText, toRotate, text]);
+  }, [isDeleting, loopNum, setText, toRotate, text]);
 
   useEffect(() => {
     let ticker = setInterval(() => {
@@ -54,6 +58,16 @@ export const Banner = () => {
       clearInterval(ticker);
     };
   }, [delta, tick]);
+
+  useEffect(() => {
+    let timer = setTimeout(() => {
+      setIsDeleting(true);
+    }, period / 2); // Comenzamos a borrar a la mitad del período total
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [period]);
 
   return (
     <section className="banner" id="home">
@@ -68,22 +82,23 @@ export const Banner = () => {
                   }
                 >
                   <span className="tagline">Welcome to Nerdlab!</span>
-                  <h1>{`Hi! We´re Nerdlab`} </h1>
-                  <h1>
+                  <h1 className="h1 medium fs-1">{`Turn Your Vision into`} </h1>
+                  <h2>
                     <span
                       className="txt-rotate"
-                      dataPeriod="1000"
+                      dataPeriod="2000"
                       data-rotate='[ "Web Developers", "Mobile Developers", "Problem Solvers"  ]'
                     >
                       <span className="wrap">{text}</span>
                     </span>
-                  </h1>
+                  </h2>
                   <p>
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been the industry's
-                    standard dummy text ever since the 1500s, when an unknown
-                    printer took a galley of type and scrambled it to make a
-                    type specimen book.
+                    At NerdLab, we craft custom cloud-powered software solutions
+                    to drive innovation and growth. Our team creates
+                    high-performance digital products tailored to your needs.
+                    With a focus on quality and customer satisfaction, we
+                    provide the tools for success in today's cloud-first world.
+                    Discover how our solutions can achieve your business goals.
                   </p>
                   <button onClick={() => console.log('connect')}>
                     Let’s Connect <ArrowRightCircle size={25} />
@@ -100,7 +115,7 @@ export const Banner = () => {
                     isVisible ? 'animate__animated animate__zoomIn' : ''
                   }
                 >
-                  <img src={headerImg} alt="Header Img" />
+                  <Lottie animationData={lottie1} />
                 </div>
               )}
             </TrackVisibility>

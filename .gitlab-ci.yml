@@ -39,8 +39,8 @@ deploy-stagging:
     - job: build
       artifacts: true
 
-deploy-production:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+deploy-production:      
+  stage: deploy
   dependencies:
     - build
   script:

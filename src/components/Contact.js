@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
-import contactImg from '../assets/img/contact-img.svg';
+import lottie2 from '../assets/img/lottie2.json';
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
+import Lottie from 'lottie-react';
 
 export const Contact = () => {
   const formInitialDetails = {
@@ -47,18 +48,17 @@ export const Contact = () => {
   };
 
   return (
-    <section className="contact" id="connect">
-      <Container>
+    <section className="contact">
+      <Container className="contact-card">
         <Row className="align-items-center">
-          <Col size={12} md={6}>
+          <Col size={12} md={5}>
             <TrackVisibility>
               {({ isVisible }) => (
-                <img
+                <Lottie
                   className={
                     isVisible ? 'animate__animated animate__zoomIn' : ''
                   }
-                  src={contactImg}
-                  alt="Contact Us"
+                  animationData={lottie2}
                 />
               )}
             </TrackVisibility>
@@ -71,7 +71,7 @@ export const Contact = () => {
                     isVisible ? 'animate__animated animate__fadeIn' : ''
                   }
                 >
-                  <h2>Get In Touch</h2>
+                  <h2 id="connect">Let's Talk</h2>
                   <form onSubmit={handleSubmit}>
                     <Row>
                       <Col size={12} sm={6} className="px-1">
@@ -114,7 +114,7 @@ export const Contact = () => {
                           }
                         />
                       </Col>
-                      <Col size={12} className="px-1">
+                      <Col size={12} className="px-1 text-center">
                         <textarea
                           rows="6"
                           value={formDetails.message}
