@@ -80,7 +80,7 @@ export const Banner = () => {
                     isVisible ? 'animate__animated animate__fadeIn' : ''
                   }
                 >
-                  <span className="tagline">Welcome to Nerdlab!</span>
+                  <span className="tagline">Welcome to Nerdlab!.</span>
                   <h1 className="h1 medium fs-1">{`Turn Your Vision into`} </h1>
                   <h2>
                     <span
