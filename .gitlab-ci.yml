@@ -1,56 +1,65 @@
-variables:
-  NODE_MODULES_DIR: ./node_modules
-
-
-image: node:latest
-
 stages:
   - build
+  - test
   - deploy
 
-cache:
-  paths:
-    - node_modules/
-
-build:
-  stage: build
-  script:
+.assume_role: &assume_role
+    - >
+      STS=($(aws sts assume-role-with-web-identity
+      --role-arn ${ROLE_ARN}
+      --role-session-name "GitLabRunner-${CI_PROJECT_ID}-${CI_PIPELINE_ID}"
+      --web-identity-token $ID_TOKEN
+      --duration-seconds 3600
+      --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]'
+      --output text))
+    - export AWS_ACCESS_KEY_ID="${STS[0]}"
+    - export AWS_SECRET_ACCESS_KEY="${STS[1]}"
+    - export AWS_SESSION_TOKEN="${STS[2]}"
+  
+unit test:
+  image: node:latest
+  stage: test
+  before_script:
     - npm install
-    - npm run build
-    - ls
+  script:
+    - npm run test:ci
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
   artifacts:
-    expire_in: "1 hrs"
+    paths:
+      - coverage/
+    when: always
+    reports:
+      junit:
+        - junit.xml
+
+build artifact:
+  stage: build
+  image: node:latest
+  before_script:
+    - npm install
+  script:
+    - npm run build
+  artifacts:
     paths:
       - build/
+    when: always
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: always
 
-deploy-stagging:
+
+deploy s3:
   stage: deploy
-  dependencies:
-    - build
+  image:
+    name: amazon/aws-cli:latest
+    entrypoint: 
+      - '/usr/bin/env'
+  id_tokens:
+      ID_TOKEN:
+        aud: nerdlab_staging_id
   script:
-    - apt-get update -y && apt-get install -y python3-pip
-    - pip3 install awscli
-    - ls
-    - aws s3 cp build/ s3://$S3_BUCKET_STAGING/ --recursive
-    - echo "Application successfully deployed in stagging."
-  only:
-    - master
-  needs:
-    - job: build
-      artifacts: true
-
-deploy-production:      
-  stage: deploy
-  dependencies:
-    - build
-  script:
-    - apt-get update -y && apt-get install -y python3-pip
-    - pip3 install awscli
-    - aws s3 cp build/ s3://$S3_BUCKET_PRODUCTION/ --recursive
-    - echo "Application successfully deployed in production."
-  only:
-    - tags
-  needs:
-    - job: build
-      artifacts: true
-
+    - *assume_role
+    - aws s3 sync build/ s3://$S3_BUCKET
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: always
