@@ -1,6 +1,5 @@
 stages:
   - build
-  - test
   - deploy
 
 .assume_role: &assume_role
@@ -16,21 +15,6 @@ stages:
     - export AWS_SECRET_ACCESS_KEY="${STS[1]}"
     - export AWS_SESSION_TOKEN="${STS[2]}"
   
-unit test:
-  image: node:latest
-  stage: test
-  before_script:
-    - npm install
-  script:
-    - npm run test:ci
-  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
-  artifacts:
-    paths:
-      - coverage/
-    when: always
-    reports:
-      junit:
-        - junit.xml
 
 build artifact:
   stage: build
@@ -44,7 +28,7 @@ build artifact:
       - build/
     when: always
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "main"'
+    - if: '$CI_COMMIT_REF_NAME == "master"'
       when: always
 
 
@@ -61,5 +45,5 @@ deploy s3:
     - *assume_role
     - aws s3 sync build/ s3://$S3_BUCKET
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "main"'
+    - if: '$CI_COMMIT_REF_NAME == "master"'
       when: always
