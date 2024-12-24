@@ -134,7 +134,7 @@ span.navbar-text {
     width: 42px;
     height: 42px;
     position: absolute;
-    background-color: #ffffff;
+    background-color: #fff;
     border-radius: 50%;
     transform: scale(0);
 	transition: 0.3s ease-in-out;
@@ -233,9 +233,9 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 /************ Banner Css ************/
 .banner {
   margin-top: 0;
-  padding: 170px 0 50px 0;
-  background-image: url('./assets/img/banner-bg.png');
-  background-position: top center;
+  padding: 190px 0 50px 0;
+  background-image: url('./assets/img/1.jpg');
+  background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -258,7 +258,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   display: block;
 }
 .banner p {
-  color: #B8B8B8;
+  color: #fff;
   font-size: 18px;
   letter-spacing: 0.8px;
   line-height: 1.5em;
@@ -469,15 +469,16 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 
 /************ Projects Css ************/
 .contact {
-  background-image: url('./assets/img/banner-bg.png');
-  background-position: top center;
+  
+  background-position: bottom;
   background-size: cover;
   background-repeat: no-repeat;
-  padding: 20px 20px 150px 20px;
+  padding: 20px 20px 20px 20px;
 }
 
 .contact-card {
-  background: linear-gradient(90.21deg, #d37db0 -5.91%, #5d44ca 111.58%);
+  background: linear-gradient(90.21deg, #00FFFF -5.91%, #FF00FF 111.58%);
+
   border-radius: 55px;
   color: #121212;
   padding: 25px;

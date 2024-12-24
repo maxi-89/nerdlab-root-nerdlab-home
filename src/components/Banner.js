@@ -3,9 +3,6 @@ import { Container, Row, Col } from 'react-bootstrap';
 import { ArrowRightCircle } from 'react-bootstrap-icons';
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
-import Lottie from 'lottie-react'; // Importa la biblioteca para renderizar Lottie
-import lottie1 from '../assets/img/lottie1.json'; // Importa el archivo JSON de la animación Lottie
-
 export const Banner = () => {
   const [loopNum, setLoopNum] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -102,19 +99,6 @@ export const Banner = () => {
                   <button onClick={() => console.log('connect')}>
                     Let’s Connect <ArrowRightCircle size={25} />
                   </button>
-                </div>
-              )}
-            </TrackVisibility>
-          </Col>
-          <Col xs={12} md={6} xl={5}>
-            <TrackVisibility>
-              {({ isVisible }) => (
-                <div
-                  className={
-                    isVisible ? 'animate__animated animate__zoomIn' : ''
-                  }
-                >
-                  <Lottie animationData={lottie1} />
                 </div>
               )}
             </TrackVisibility>
